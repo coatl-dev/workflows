@@ -34,15 +34,30 @@ on:
         required: false
         type: string
         default: '.'
+      dry-run:
+        description: >-
+          Build and optionally check the package without uploading it.
+        required: false
+        type: boolean
+        default: false
+      provenance:
+        description: >-
+          Publish with PyPI provenance using GitHub Trusted Publishing.
+        required: false
+        type: boolean
+        default: false
     secrets:
       password:
         description: >-
           The password to authenticate to the repository (package index) with.
-        required: true
+        required: false
 
 jobs:
   upload:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,7 +66,7 @@ jobs:
           persist-credentials: false
 
       - name: Upload Python package to PyPI
-        uses: coatl-dev/actions/pypi-upload@b3c36c73dc16c5ef69450c65c576ec21732ccc78 # v7.1.7
+        uses: coatl-dev/actions/pypi-upload@286bc10b5b0e2f5199395dd99c6542b5fc4da210 # v7.2.0
         with:
           python-version: ${{ inputs.python-version }}
           check: ${{ inputs.check }}
@@ -59,3 +74,5 @@ jobs:
           username: ${{ inputs.username }}
           password: ${{ secrets.password }}
           working-directory: ${{ inputs.working-directory }}
+          dry-run: ${{ inputs.dry-run }}
+          provenance: ${{ inputs.provenance }}

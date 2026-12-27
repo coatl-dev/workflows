@@ -389,11 +389,16 @@ PyPI (or any other repository) using `build` and `twine`.
   index) as. Defaults to `'__token__'`. Optional.
 - `working-directory` (`string`): The directory to run the workflow in.
   Optional. Defaults to `'.'`.
+- `dry-run` (`boolean`): Build and optionally check the package without
+  uploading it. Defaults to `false`. Optional.
+- `provenance` (`boolean`): Publish with PyPI provenance using GitHub Trusted
+  Publishing. Defaults to `false`. Optional.
 
 Secrets:
 
 - `password` (`secret`): The password to authenticate to the repository (package
-  index) with. This can also be a token. Required.
+  index) with. This can also be a token. Optional when using PyPI Trusted
+  Publishing with `provenance: true`.
 
 **Example**:
 
