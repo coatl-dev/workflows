@@ -58,12 +58,20 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      packages: read
     steps:
       - name: Checkout repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.checkout-ref }}
           persist-credentials: false
+
+      - if: ${{ inputs.provenance }}
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload Python package to PyPI
         uses: coatl-dev/actions/pypi-upload@286bc10b5b0e2f5199395dd99c6542b5fc4da210 # v7.2.0
